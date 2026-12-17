@@ -1,8 +1,15 @@
 {
   "name": "domenica",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // everything else is served as plain files, without running the script
+    "run_worker_first": ["/api/*", "/stats", "/stats/*"]
+  },
+  // the click counter; the password of /stats is the secret STATS_PASSWORD, set in the Cloudflare dashboard
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
 }

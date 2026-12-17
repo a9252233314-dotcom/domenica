@@ -2,6 +2,8 @@
 // A shade is shared as /<lang>/share/<fabric>/<code>/: a small page whose preview in a chat
 // is the sofa in that very fabric, and which opens the shade on the site.
 
+import { hit } from "./stats.js?v=1";
+
 const lang = ["en", "hy"].find(code => document.documentElement.lang.startsWith(code)) || "ru";
 const ROOT = new URL("./", import.meta.url);           // the site's own folder, whatever the address
 const TEXT = {
@@ -34,7 +36,7 @@ const element = (tag, props = {}, ...children) => {
   node.append(...children);
   return node;
 };
-document.head.append(element("link", { rel: "stylesheet", href: new URL("share.css?v=1", ROOT).href }));
+document.head.append(element("link", { rel: "stylesheet", href: new URL("share.css?v=2", ROOT).href }));
 
 /** The address that stands for one shade. */
 export const shadeLink = (fabric, code) => new URL(`${lang}/share/${fabric}/${code}/`, ROOT).href;
@@ -72,7 +74,7 @@ function build() {
     const copy = element("button", { type: "button" });
     copy.innerHTML = `${icon("copy")}<span>${TEXT.copy}</span>`;
     copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(url); status.textContent = TEXT.copied; }
+      try { await navigator.clipboard.writeText(url); hit("share", "copy"); status.textContent = TEXT.copied; }
       catch { status.textContent = url; }               // no clipboard: the address to copy by hand
     });
     ways.replaceChildren(
@@ -84,7 +86,7 @@ function build() {
     if (navigator.share) {
       const more = element("button", { type: "button" });
       more.innerHTML = `${icon("more")}<span>${TEXT.more}</span>`;
-      more.addEventListener("click", () => navigator.share({ title: text, text, url }).catch(() => {}));
+      more.addEventListener("click", () => { hit("share", "more"); navigator.share({ title: text, text, url }).catch(() => {}); });
       ways.append(more);
     }
     dialog.showModal();

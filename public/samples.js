@@ -2,7 +2,8 @@
 // (on a collection page or in the configurator) and sends the list to the factory's WhatsApp in one tap.
 // The number is the one the configurator's requests go to: configurator/settings.js.
 
-import { brand, listLink, shareButton } from "./share.js?v=1";
+import { brand, listLink, shareButton } from "./share.js?v=2";
+import { once } from "./stats.js?v=1";
 
 const embedded = new URLSearchParams(location.search).get("embed") === "1";   // another site has its own channels
 const lang = ["en", "hy"].find(code => document.documentElement.lang.startsWith(code)) || "ru";
@@ -107,6 +108,7 @@ async function start() {
         if (api.has(entry.id)) continue;
         if (items.length >= MAX) { fitted = false; break; }
         items.push(entry);
+        once("sample", entry.id);
       }
       save(); render();
       return fitted;

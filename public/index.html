@@ -6,5 +6,6 @@
         var nav = (navigator.languages || [navigator.language]).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
         lang = saved || (nav.indexOf('hy') > -1 ? 'hy' : nav.indexOf('ru') > -1 ? 'ru' : nav.indexOf('en') > -1 ? 'en' : 'hy');
       } catch (e) {}
+      try { sessionStorage.setItem('domenica-from', document.referrer + '|' + location.search); } catch (e) {}
       location.replace(base + lang + '/');
     })();</script></head><body><a href="/hy/">Հայերեն</a> · <a href="/ru/">Русский</a> · <a href="/en/">English</a></body></html>

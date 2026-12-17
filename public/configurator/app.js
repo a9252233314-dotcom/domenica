@@ -193,6 +193,7 @@ const setStatus = message => { status.textContent = message; };
 
 function apply(target, fabric) {
   for (const zone of zonesOf(target)) state.set(zone, fabric);
+  if (fabric !== BASE) window.DomenicaStats?.once("try", fabric);
   show();
   remember();
 }
@@ -580,6 +581,7 @@ function setUpOrder() {
         for (const button of send.querySelectorAll("button")) button.disabled = false;
       }
     } else if (way === "whatsapp") {
+      window.DomenicaStats?.hit("whatsapp");
       window.open(`https://wa.me/${channels.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
       status.textContent = T.opened;
     } else if (way === "telegram") {
