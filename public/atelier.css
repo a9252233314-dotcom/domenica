@@ -357,30 +357,28 @@
 .route { margin-top: 56px; scroll-margin-top: 110px; }
 .atelier .route h2 { margin: 0 0 20px; font-size: clamp(28px, 3vw, 42px); line-height: 1.15; }
 .route figure { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--paper-2); }
-.route figcaption { position: absolute; right: 10px; bottom: 6px; font: 400 11px/1.4 var(--text); }
+.route figcaption { position: absolute; left: 12px; bottom: 6px; font: 400 11px/1.4 var(--text); }
 .route figcaption a { color: var(--ink-2); text-decoration: none; }
 .route-map { display: block; width: 100%; height: auto; }
 .route-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .route-map .m-minor { stroke: #fff; stroke-width: 9; }
 .route-map .m-mid { stroke: #fff; stroke-width: 15; }
 .route-map .m-link { stroke: #cbdad1; stroke-width: 13; }
-.route-map .m-main { stroke: #cbdad1; stroke-width: 20; }
+.route-map .m-main { stroke: #cbdad1; stroke-width: 34; }
 .route-map .m-water { stroke: #c6dee4; stroke-width: 8; }
 .route-map .m-rail { stroke: #c4cdc7; stroke-width: 3; stroke-dasharray: 10 6; }
-.route-map .m-route-edge { stroke: #fff; stroke-width: 22; }
-.route-map .m-route { stroke: var(--brand); stroke-width: 13; }
-.route-map .m-flow { stroke: #fff; stroke-width: 4; stroke-dasharray: 1 27; animation: route-flow 1.6s linear infinite; }
-@keyframes route-flow { to { stroke-dashoffset: -28; } }
-.route-map .m-turn { fill: #fff; stroke: var(--brand); stroke-width: 7; }
-.route-map .m-pin { fill: var(--brand); stroke: #fff; stroke-width: 5; }
+.route-map .m-route { stroke: var(--brand); stroke-width: 10; }
+.route-map .m-arrow { fill: var(--brand); stroke: none; }
+.route-map .m-spot { fill: var(--brand); stroke: #fff; stroke-width: 6; }
+.route-map .m-halo-spot { fill: color-mix(in srgb, var(--brand) 16%, transparent); }
 .route-map .m-pin-hole { fill: #fff; }
-.route-map .m-mark { fill: var(--accent); stroke: #fff; stroke-width: 4; }
-.route-map text { paint-order: stroke; stroke: var(--paper-2); stroke-width: 9; stroke-linejoin: round; fill: var(--ink-2); font: 600 25px/1 var(--text); }
+.route-map text { paint-order: stroke; stroke: var(--paper-2); stroke-width: 9; stroke-linejoin: round; fill: var(--ink-2); font: 600 29px/1 var(--text); }
 .route-map .m-halo { fill: none; }
 .route-map .m-plain { stroke: none; }
-.route-map .m-name { fill: var(--brand); font-size: 40px; }
-.route-map .m-turn-text { fill: var(--brand); font-size: 29px; }
-.route ol { list-style: none; margin: 22px 0; padding: 0; counter-reset: step; }
+.route-map .m-name { fill: var(--brand); font-size: 46px; }
+.route-map .m-turn-text { fill: var(--brand); font-size: 33px; }
+.route-note { margin: 0 0 24px; color: var(--ink-2); }
+.route ol { list-style: none; margin: 22px 0 12px; padding: 0; counter-reset: step; }
 .route li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 14px; padding: 8px 0; line-height: 1.5; }
 .route li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mint); color: var(--brand); font: 600 14px/1 var(--text); }
 @media (min-width: 1080px) {
@@ -389,10 +387,15 @@
 }
 @media (max-width: 620px) {
   .route figure { margin-inline: calc(var(--gutter) * -.5); }
-  .route-map text { font-size: 41px; stroke-width: 12; }
-  .route-map .m-name { font-size: 62px; }
-  .route-map .m-turn-text { font-size: 45px; }
-  .route-map .m-small { font-size: 36px; }
+  .route-map text { font-size: 46px; stroke-width: 12; }
+  .route-map .m-name { font-size: 70px; }
+  .route-map .m-turn-text { font-size: 50px; }
   .route .contact-ways .btn { flex: 1 1 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .route-map .m-flow { animation: none; } }
+
+/* Social marks in their own colours */
+a[href*="instagram.com"] .ic, a[href*="facebook.com"] .ic { box-sizing: border-box; width: 24px; height: 24px; }
+a[href*="instagram.com"] .ic { padding: 4px; border-radius: 7px; color: #fff; background: radial-gradient(circle at 28% 108%, #fdf497 0 5%, #fd5949 45%, #d6249f 62%, #285aeb 92%); }
+a[href*="facebook.com"] .ic { color: #0866ff; background: radial-gradient(circle, #fff 62%, transparent 64%); }
+.btn.ghost[href^="viber:"] .ic { width: 21px; height: 21px; color: #7360f2; }
+.btn.ghost[href^="viber:"]:hover .ic { color: currentColor; }
