@@ -7,7 +7,7 @@
 // and shows in /admin-demo/. Turn demo off before the site goes live.
 window.DOMENICA_ORDER = {
   endpoint: "",
-  whatsapp: "37491388728",
+  whatsapp: "37491594444",
   telegram: "",
   email: "",
   demo: false,

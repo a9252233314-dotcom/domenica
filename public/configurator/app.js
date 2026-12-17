@@ -16,10 +16,10 @@ const BASE = "base";
 const CROP = { x: 270, y: 510 };                    // where a pillow render sits in the frame
 
 const FAMILIES = [                       // in the catalogue's order
-  { id: "monaco", name: "Monaco", collection: "monaco", cover: "66",
+  { id: "monaco", name: "Monaco", collection: "monaco", cover: "66", type: { ru: "велюр", en: "velour", hy: "թավիշ" },
     codes: ["6", "7", "11", "18", "24", "25", "27", "29", "36", "40", "47", "48", "49", "66", "68", "76", "80", "82", "87", "90", "152-66", "152-80", "152-95"],
     thumb: code => `/media/monaco/${code}-thumb.webp` },
-  { id: "yanki", name: "YANKI", collection: "yanki", cover: "01-06",
+  { id: "yanki", name: "YANKI", collection: "yanki", cover: "01-06", type: { ru: "букле", en: "bouclé", hy: "բուկլե" },
     codes: ["01-06", "01-03", "01-04", "14-01", "55-14", "14-02", "55-11", "55-05", "55-07", "55-18", "01-01", "55-19"],
     thumb: code => `${LAYERS}yanki/${code}/swatch.webp` },
   { id: "meteryard", name: "MeterYard WD24107A", collection: "meteryard", cover: "13",
@@ -701,7 +701,7 @@ for (const kind of ["fabric", "leather"]) {
     const count = document.createElement("small");
     count.textContent = SHELVES.shades(item.codes.length);
     tab.append(image, name);
-    if (item.type) tab.append(Object.assign(document.createElement("small"), { textContent: item.type }));
+    if (item.type) tab.append(Object.assign(document.createElement("small"), { textContent: item.type[CONFIG.lang] ?? item.type }));
     tab.append(count);
     tab.addEventListener("click", () => showFamily(item));
     row.append(tab);

@@ -53,7 +53,7 @@ const element = (tag, props = {}, ...children) => {
 
 async function number() {
   if (!window.DOMENICA_ORDER) {
-    await new Promise(done => document.head.append(element("script", { src: "/configurator/settings.js", onload: done, onerror: done })));
+    await new Promise(done => document.head.append(element("script", { src: "/configurator/settings.js?v=2", onload: done, onerror: done })));
   }
   return String(window.DOMENICA_ORDER?.whatsapp || "").replace(/\D/g, "");
 }
