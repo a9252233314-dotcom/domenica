@@ -1,0 +1,1 @@
+var e=`/`.replace(/\/?$/,`/`),t=fetch((t=>`${e}${t.replace(/^\//,``)}`)(`catalog-state.json`)).then(async e=>{if(!e.ok)return{shades:{}};let t=await e.json();return t.shades?t:{shades:{}}}).catch(()=>({shades:{}}));function n(e){document.querySelectorAll(`img[data-shade-photo]`).forEach(t=>{let n=e[t.dataset.shadePhoto]?.image;n&&(t.src=n)})}export{n,t};

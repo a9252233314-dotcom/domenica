@@ -1,0 +1,73 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #282a25;
+  background: #f4f2ec;
+  font: 16px/1.45 system-ui, sans-serif;
+}
+main { width: min(1440px, 100%); margin: auto; padding: clamp(18px, 4vw, 60px); }
+header { margin-bottom: 23px; }
+h1 { margin: 0; font: 400 clamp(30px, 4vw, 53px)/1.1 Georgia, serif; }
+p { margin: .5em 0 0; }
+.configurator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 290px);
+  gap: clamp(15px, 3vw, 35px);
+  align-items: start;
+}
+.preview { position: sticky; top: 12px; z-index: 2; overflow: hidden; background: #e2ded3; }
+.base { display: block; width: 100%; height: auto; }
+.overlay, .full-fabric { position: absolute; pointer-events: none; }
+.full-fabric { inset: 0; z-index: 1; }
+[hidden] { display: none !important; }
+form { padding: 20px; background: #faf9f6; border: 1px solid #d9d5c9; }
+fieldset { margin: 0 0 18px; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 8px; font-weight: 650; }
+#zone-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+#zone-options button { min-height: 42px; margin: 0; padding: 7px 8px; font-size: .93rem; }
+button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 5px;
+  padding: 9px 10px;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #eeece3; }
+button[aria-pressed="true"] { background: #dee4d7; border-color: #829174; }
+button:focus-visible { outline: 2px solid #3f5737; outline-offset: 2px; }
+button.reset { padding-left: 0; width: auto; text-decoration: underline; }
+.swatch { width: 24px; height: 24px; border: 1px solid #a4a599; flex: none; }
+.swatch.linen { background: #ddd3bf; }
+.swatch.check {
+  background: conic-gradient(#c9bea5 25%, #899983 0 50%, #c9bea5 0 75%, #899983 0);
+  background-size: 12px 12px;
+}
+.shade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.shade-grid button {
+  display: grid;
+  width: 100%;
+  gap: 3px;
+  margin: 0;
+  padding: 4px;
+  text-align: center;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+.shade-grid img { display: block; width: 100%; height: 30px; object-fit: cover; border-radius: 2px; }
+#status { color: #7c3d2d; font-size: .9rem; }
+#status[data-loading] { color: #51554c; }
+#status:empty { display: none; }
+@media (max-width: 740px) {
+  .configurator { grid-template-columns: 1fr; }
+  .preview { top: 0; }
+  #zone-options, #fabric-options { display: flex; flex-wrap: wrap; gap: 3px; }
+  fieldset button { width: auto; }
+}
