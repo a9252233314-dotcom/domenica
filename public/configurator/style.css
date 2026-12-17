@@ -93,3 +93,5 @@ body.dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; 
 .embed .config h1 { font-size: clamp(26px, 3.6vw, 42px); }
 .embed .config-stage { position: static; }
 .embed #order-dialog[open] { position: static; width: auto; max-height: none; margin: 14px 0 0; box-shadow: none; border: 1px solid var(--line); }
+
+.order-send button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }

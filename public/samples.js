@@ -2,6 +2,8 @@
 // (on a collection page or in the configurator) and sends the list to the factory's WhatsApp in one tap.
 // The number is the one the configurator's requests go to: configurator/settings.js.
 
+import { brand, listLink, shareButton } from "./share.js?v=1";
+
 const embedded = new URLSearchParams(location.search).get("embed") === "1";   // another site has its own channels
 const lang = ["en", "hy"].find(code => document.documentElement.lang.startsWith(code)) || "ru";
 const KEY = "domenica-samples";
@@ -63,7 +65,7 @@ const chat = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(
 async function start() {
   const phone = await number();
   if (!phone) return;                                 // nowhere to send: show nothing
-  document.head.append(element("link", { rel: "stylesheet", href: "/samples.css?v=3" }));
+  document.head.append(element("link", { rel: "stylesheet", href: "/samples.css?v=4" }));
 
   // ---------- the floating buttons and the list ----------
   const count = element("b");
@@ -73,18 +75,19 @@ async function start() {
   whatsapp.setAttribute("aria-label", TEXT.whatsapp);
   const list = element("ul");
   const note = element("p", { className: "samples-empty", textContent: TEXT.empty });
-  const send = element("a", { className: "samples-send", target: "_blank", rel: "noopener", textContent: TEXT.send });
+  const send = element("a", { className: "samples-send", target: "_blank", rel: "noopener", innerHTML: `${brand("whatsapp")}<span>${TEXT.send}</span>` });
+  const pass = shareButton("share-link samples-share", () => ({ label: items.map(item => item.label).join(", "), url: listLink(items), image: items[0]?.img }));
   const clear = element("button", { type: "button", className: "samples-clear", textContent: TEXT.clear });
   const close = element("button", { type: "button", className: "samples-close", textContent: "×" });
   close.setAttribute("aria-label", TEXT.close);
-  const dialog = element("dialog", { className: "samples-dialog" }, close, element("h2", { textContent: TEXT.title }), note, list, send, clear);
+  const dialog = element("dialog", { className: "samples-dialog" }, close, element("h2", { textContent: TEXT.title }), note, list, send, pass, clear);
   document.body.append(element("div", { className: "samples-float" }, basket, whatsapp), dialog);
 
   const render = () => {
     count.textContent = items.length;
     basket.hidden = !items.length;
     note.hidden = Boolean(items.length);
-    send.hidden = clear.hidden = !items.length;
+    send.hidden = pass.hidden = clear.hidden = !items.length;
     send.href = chat(phone, `${TEXT.message}\n${items.map(item => `• ${item.label}`).join("\n")}\n\n${location.origin}/${lang}/`);
     list.replaceChildren(...items.map(item => {
       const remove = element("button", { type: "button", textContent: "×" });

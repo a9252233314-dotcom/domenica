@@ -403,6 +403,8 @@ document.querySelector("#reset").addEventListener("click", () => { selected = "a
 document.querySelector("#share").addEventListener("click", async () => {
   try {
     const url = link(false).href;
+    const one = common(SOFA);
+    if (window.DomenicaShare) return window.DomenicaShare.share({ label: `${CONFIG.zones.all}: ${one ? label(one) : CONFIG.text.mixed}`, url, image: context.getImageData(canvas.width >> 1, canvas.height >> 1, 1, 1).data[3] ? canvas.toDataURL("image/jpeg", .8) : "" });
     if (navigator.share && narrow.matches) await navigator.share({ url });
     else { await navigator.clipboard.writeText(url); setStatus(CONFIG.text.copied); }
   } catch { /* closed by the visitor */ }
@@ -511,6 +513,7 @@ function setUpOrder() {
     button.type = "submit";
     button.value = value;
     button.textContent = text;
+    if (value === "whatsapp" || value === "telegram") button.insertAdjacentHTML("afterbegin", window.DomenicaShare?.brand(value) || "");
     send.append(button);
   };
   if (channels.endpoint) submit("endpoint", T.send);

@@ -1,0 +1,32 @@
+/* share.js: the share buttons and their window */
+.share-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--brand); font: 500 14px/1.3 var(--text); cursor: pointer; }
+.share-link:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.card-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; }
+.share-product { width: fit-content; min-height: 44px; margin-top: 4px; }
+.share-dialog { width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; padding: 24px 22px 20px; border: 0; border-radius: 14px; background: var(--paper); color: var(--ink); font: 400 15px/1.45 var(--text); box-shadow: 0 24px 60px rgb(0 0 0 / .3); }
+.share-dialog::backdrop { background: rgb(30 48 38 / .35); }
+.share-dialog h2 { margin: 0 44px 16px 0; font: 600 20px/1.25 var(--text); letter-spacing: 0; color: var(--brand); }
+.share-dialog .samples-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; line-height: 1; color: var(--ink-2); cursor: pointer; }
+.share-what { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.share-what img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.share-what img[hidden] { display: none; }
+.share-what b { font-weight: 600; font-size: 17px; }
+.share-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.share-ways a, .share-ways button, .share-see { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); border-radius: 60px; background: none; color: var(--brand); font: 600 14px/1.25 var(--text); text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.share-ways button { grid-column: 1 / -1; }
+.share-ways a:hover, .share-ways button:hover, .share-see:hover { background: var(--brand); color: var(--paper); }
+.share-status { min-height: 1.45em; margin: 12px 0 0; color: var(--ink-2); font-size: 14px; text-align: center; overflow-wrap: anywhere; }
+.share-list { list-style: none; margin: 0 0 18px; padding: 0; }
+.share-list a { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
+.share-list img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; }
+.share-list i { color: var(--accent); font-style: normal; }
+.share-see { width: 100%; }
+.samples-share { justify-content: center; width: 100%; margin-top: 8px; }
+.samples-share[hidden] { display: none; }
+.share-ways a { justify-content: flex-start; padding-left: 18px; color: var(--ink); }
+.share-ways .ic { flex: none; width: 22px; height: 22px; transition: color .2s; }
+.way-whatsapp .ic { color: #1fa855; }
+.way-viber .ic { color: #7360f2; }
+.way-telegram .ic { color: #229ed9; }
+.way-facebook .ic { color: #0866ff; }
+.share-ways a:hover .ic { color: currentColor; }
