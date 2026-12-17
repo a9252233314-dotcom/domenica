@@ -63,7 +63,7 @@ const chat = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(
 async function start() {
   const phone = await number();
   if (!phone) return;                                 // nowhere to send: show nothing
-  document.head.append(element("link", { rel: "stylesheet", href: "/samples.css?v=2" }));
+  document.head.append(element("link", { rel: "stylesheet", href: "/samples.css?v=3" }));
 
   // ---------- the floating buttons and the list ----------
   const count = element("b");

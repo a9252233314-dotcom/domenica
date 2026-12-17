@@ -4,12 +4,12 @@
 @view-transition { navigation: auto; }
 
 .h { --stitch: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 15px); overflow-x: clip; }
-.h em { font-style: italic; color: var(--accent); }
+.h em { font-style: normal; color: var(--accent); }
 .h .h-title {
   margin: 0;
   color: var(--brand);
   font: 500 clamp(40px, 5.6vw, 92px)/.95 var(--display);
-  letter-spacing: -.035em;
+  letter-spacing: -.02em;
   text-wrap: balance;
 }
 :lang(hy) .h .h-title { font-size: clamp(32px, 4.3vw, 70px); line-height: 1.1; letter-spacing: -.01em; }
@@ -64,10 +64,11 @@
   margin: 0;
   color: var(--ink);
   font: 500 clamp(58px, 7.2vw, 132px)/.86 var(--display);
-  letter-spacing: -.045em;
+  letter-spacing: -.02em;
 }
 :lang(hy) .h-hero h1 { font-size: clamp(40px, 4.4vw, 84px); line-height: 1.04; letter-spacing: -.01em; }
 .h-line { display: block; overflow: hidden; padding-bottom: .06em; }
+:lang(hy) .h-line { padding-bottom: .24em; margin-bottom: -.14em; }
 .h-lead { max-width: 30ch; margin: clamp(16px, 2.4vh, 30px) 0 clamp(20px, 3vh, 34px); color: var(--ink-2); font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; }
 .h-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -136,7 +137,7 @@
 .h-now-label { color: var(--ink-2); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 :lang(hy) .h-now-label { letter-spacing: 0; }
 .h-now-name { display: grid; justify-items: end; color: var(--ink); text-decoration: none; overflow: hidden; }
-.h-now-name b { font: italic 500 clamp(24px, 2.2vw, 34px)/1.05 var(--display); color: var(--brand); white-space: nowrap; }
+.h-now-name b { font: 500 clamp(24px, 2.2vw, 34px)/1.05 var(--display); color: var(--brand); white-space: nowrap; }
 .h-now-name span { color: var(--ink-2); font-size: 12px; }
 .h-now-name:hover b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
@@ -161,13 +162,13 @@
 .h-ribbon-set { display: flex; gap: 34px; padding-right: 34px; }
 .h-ribbon-item { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; white-space: nowrap; font-size: 14px; }
 .h-ribbon-item img { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; }
-.h-ribbon-item b { font: italic 500 20px var(--display); color: var(--brand); }
+.h-ribbon-item b { font: 500 20px var(--display); color: var(--brand); }
 @keyframes h-run { to { transform: translateX(-50%); } }
 
 /* ---------- chapters ---------- */
 .h-section { padding-block: clamp(70px, 9vw, 150px) 0; }
 .h-chapter-head { display: flex; align-items: center; gap: 16px; margin-bottom: clamp(22px, 3vw, 44px); color: var(--brand); }
-.h-num { font: italic 500 22px var(--display); font-variant-numeric: lining-nums; }
+.h-num { font: 500 22px var(--display); font-variant-numeric: lining-nums; }
 .h-stitch { flex: 0 1 140px; height: 2px; background: var(--stitch); background-size: 15px 2px; transform-origin: 0 50%; }
 .h-chapter-name { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 :lang(hy) .h-chapter-name { letter-spacing: .02em; }
@@ -202,19 +203,19 @@
   mix-blend-mode: soft-light;
 }
 .h-card:hover .h-card-sheen { opacity: 1; }
-.h-card-index { position: absolute; left: 12px; top: 12px; padding: 2px 9px 3px; background: rgba(251,252,250,.86); color: var(--brand); font: italic 500 18px var(--display); font-variant-numeric: lining-nums; }
+.h-card-index { position: absolute; left: 12px; top: 12px; padding: 2px 9px 3px; background: rgba(251,252,250,.86); color: var(--brand); font: 500 18px var(--display); font-variant-numeric: lining-nums; }
 .h-card { align-content: start; }
 .h-card-copy { display: grid; gap: 4px; }
 .h-card-kind { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 :lang(hy) .h-card-kind { letter-spacing: .02em; }
-.h-card-name { font: italic 500 clamp(34px, 3.2vw, 52px)/1 var(--display); color: var(--brand); }
+.h-card-name { font: 500 clamp(34px, 3.2vw, 52px)/1 var(--display); color: var(--brand); }
 .h-card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
 .h-card-open { color: var(--brand); font-weight: 600; }
 .h-card-open [aria-hidden] { display: inline-block; transition: translate .3s; }
 .h-card:hover .h-card-open [aria-hidden] { translate: 5px 0; }
 /* the last tile of the grid: to the configurator */
 .h-card-try { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 120px; padding: clamp(16px, 2vw, 30px); border: 1px dashed var(--brand); color: var(--brand); transition: background .3s, color .3s; }
-.h-card-try-text { font: italic 500 clamp(21px, 2.4vw, 38px)/1.05 var(--display); overflow-wrap: anywhere; }
+.h-card-try-text { font: 500 clamp(21px, 2.4vw, 38px)/1.05 var(--display); overflow-wrap: anywhere; }
 :lang(hy) .h-card-try-text { font-size: clamp(16px, 2.1vw, 30px); }
 .h-card-try-arrow { font-size: 28px; }
 .h-card-try:hover, .h-card-try:focus-visible { background: var(--brand); color: var(--paper); }
@@ -273,7 +274,7 @@
 .h-facts { padding-block: clamp(80px, 10vw, 160px) clamp(60px, 8vw, 120px); }
 .h-facts dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 50px); margin: 0; }
 .h-facts div { padding-top: 18px; border-top: 1px solid var(--ink); }
-.h-facts dd { margin: 0; color: var(--brand); font: 500 clamp(64px, 9vw, 150px)/.9 var(--display); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+.h-facts dd { margin: 0; color: var(--brand); font: 500 clamp(64px, 9vw, 150px)/.9 var(--display); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
 .h-facts dt { margin-top: 10px; color: var(--ink-2); font-size: 14px; }
 
 /* ---------- final chapter ---------- */
@@ -356,7 +357,7 @@
 .h-my-panel.is-open .h-my-plate { right: auto; left: 10px; bottom: 10px; width: min(340px, calc(100% - 20px)); padding: 14px 18px 16px; }
 .h-my-kind { color: var(--accent); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 :lang(hy) .h-my-kind { letter-spacing: .01em; }
-.h-my-name { font: italic 500 clamp(16px, 1.55vw, 24px)/1.1 var(--display); color: var(--brand); overflow-wrap: break-word; }
+.h-my-name { font: 500 clamp(16px, 1.55vw, 24px)/1.1 var(--display); color: var(--brand); overflow-wrap: break-word; }
 .h-my-panel.is-open .h-my-name { font-size: clamp(22px, 2vw, 34px); }
 .h-my-more { display: none; }
 .h-my-panel.is-open .h-my-more { display: grid; gap: 10px; padding-top: 6px; }
