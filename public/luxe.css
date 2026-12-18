@@ -421,3 +421,74 @@ html:has(.atelier) { background: #2b241f; }
 }
 .atelier .nav a::after { background: var(--stitch-line); }
 .atelier .h-facts div { border-top: 0; background: var(--stitch-line) top / 100% 1px no-repeat; }
+
+/* ================= motion: the page answers the scroll =================
+   CSS scroll-driven animations (Chrome, Edge, Safari 26+); other browsers keep the
+   existing JS reveals. Only individual transform properties (translate/scale) are animated,
+   so they add up with the tilt, magnet and reveal transforms home.js already sets. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* hero: the sofa comes closer, the words lift away */
+    .atelier.home .h-sofa { animation: lx-zoom linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    .atelier.home .h-hero-copy { animation: lx-lift linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+    @keyframes lx-zoom { to { scale: 1.14; translate: 0 4%; } }
+    @keyframes lx-lift { to { translate: 0 -90px; opacity: .15; } }
+
+    /* the ribbon of swatches drifts with the page */
+    .atelier .h-ribbon-track { animation: h-run 70s linear infinite, lx-drift linear both; animation-timeline: auto, view(); }
+    @keyframes lx-drift { from { translate: 8% 0; } to { translate: -14% 0; } }
+
+    /* titles rise out of a soft blur */
+    .atelier .h .h-title, .atelier .h-my-lead, .atelier .h-cta p {
+      animation: lx-title linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;
+    }
+    @keyframes lx-title { from { opacity: 0; translate: 0 70px; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+
+    /* the stitch is sewn as you scroll */
+    .atelier .h-chapter-head .h-stitch { transform: none !important; transform-origin: 0 50%; animation: lx-sew linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    @keyframes lx-sew { from { scale: 0 1; } to { scale: 1 1; } }
+
+    /* collection cards come up one after another, cloth inside moves slower than the card */
+    .atelier .h-card { animation: lx-card linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .atelier .h-card:nth-child(4n+2) { animation-range: entry 8% entry 98%; }
+    .atelier .h-card:nth-child(4n+3) { animation-range: entry 16% cover 30%; }
+    .atelier .h-card:nth-child(4n+4) { animation-range: entry 24% cover 36%; }
+    @keyframes lx-card { from { opacity: 0; translate: 0 110px; scale: .92; } to { opacity: 1; translate: 0 0; scale: 1; } }
+    .atelier .h-card-swatch { animation: lx-par linear both; animation-timeline: view(); }
+    @keyframes lx-par { from { scale: 1.22; translate: 0 -7%; } to { scale: 1.22; translate: 0 7%; } }
+
+    /* five upholsteries open like a fan, the facts grow */
+    .atelier .h-my-panel { animation: lx-fan linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .atelier .h-my-panel:nth-child(2) { animation-range: entry 6% cover 44%; }
+    .atelier .h-my-panel:nth-child(3) { animation-range: entry 12% cover 48%; }
+    .atelier .h-my-panel:nth-child(4) { animation-range: entry 18% cover 52%; }
+    .atelier .h-my-panel:nth-child(5) { animation-range: entry 24% cover 56%; }
+    @keyframes lx-fan { from { opacity: 0; translate: 0 90px; } to { opacity: 1; translate: 0 0; } }
+    .atelier .h-facts dd { animation: lx-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; transform-origin: 0 100%; }
+    @keyframes lx-grow { from { scale: .55; opacity: 0; } to { scale: 1; opacity: 1; } }
+    .atelier .h-loupe, .atelier .h-compare { animation: lx-plate linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes lx-plate { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
+
+    /* catalog and collection pages: rows and the mount rise in */
+    .atelier .fabric-catalog .card, .atelier .viewer, .atelier .palette { animation: lx-fan linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+
+  /* desktop curtain: the first screen stays, the page slides over it like a length of cloth */
+  @media (min-width: 1001px) and (min-height: 840px) {
+    .atelier.home .h-hero { position: sticky; top: 84px; z-index: 0; }
+    .atelier.home .h > :not(.h-hero):not(.h-progress) { position: relative; z-index: 1; }
+    .atelier.home .h-ribbon { background: #2b241f; box-shadow: 0 -30px 60px -20px rgba(0, 0, 0, .55); }
+    .atelier.home .h-section, .atelier.home .h-facts { background: var(--twill), linear-gradient(180deg, #2e2620, #2a231e); }
+  }
+
+  /* hover: swatches lift like a sample pulled from a book; buttons fill with bronze */
+  .atelier .h-ribbon-item img { transition: scale .35s cubic-bezier(.2, .8, .2, 1), translate .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+  .atelier .h-ribbon-item:hover img { scale: 1.6; translate: 0 -6px; box-shadow: 0 14px 30px -8px rgba(0, 0, 0, .7); position: relative; z-index: 2; }
+  .atelier .h-ribbon:hover .h-ribbon-track { animation-play-state: paused, running; }
+  .atelier .h-chip { transition: scale .3s cubic-bezier(.2, .8, .2, 1), translate .3s; }
+  .atelier .h-chip:hover { scale: 1.12; }
+  .atelier .btn, .atelier .h-btn { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 100% 0; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .45s cubic-bezier(.2, .8, .2, 1), color .3s, border-color .3s; }
+  .atelier .btn:hover, .atelier .h-btn:hover { background-size: 100% 100%; color: #241e19; border-color: var(--accent); }
+  .atelier .h-card-media img { transition: scale .8s cubic-bezier(.2, .8, .2, 1); }
+  .atelier .fabric-catalog .card:hover img:first-child { scale: 1.04; }
+}
