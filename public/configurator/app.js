@@ -62,8 +62,8 @@ const scratch = Object.assign(document.createElement("canvas"), { width: WIDTH, 
 function source(key) {
   if (key === BASE) return "/configurator/base.webp";
   const [first, second, third] = key.split(":");
-  if (first !== "pillow") return `${LAYERS}${first}/${second}/sofa.webp?v=5`;
-  return `/configurator/pillows/${third ? `${second}/${third}` : second}.webp`;
+  if (first !== "pillow") return `${LAYERS}${first}/${second}/sofa.webp?v=6`;
+  return `/configurator/pillows/${third ? `${second}/${third}` : second}.webp?v=6`;
 }
 
 function load(key) {
@@ -218,7 +218,7 @@ function showNear() {
   if (!has) return;
   closer.textContent = near ? NEAR_TEXT[1] : `${NEAR_TEXT[0]}: ${label(fabric)}`;
   if (near) {
-    photo.src = `${LAYERS}${collection}/${code}/close.webp`;
+    photo.src = `${LAYERS}${collection}/${code}/close.webp?v=6`;
     photo.alt = label(fabric);
   }
 }
