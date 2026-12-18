@@ -1,0 +1,381 @@
+/* Domenica "luxe": a dark editorial frame over the existing layout (Minotti, Loro Piana Interiors).
+   Loaded last on every page. Two rules hold everywhere:
+   1. Fabric is never darkened or tinted: renders and scans keep their true colour.
+   2. Where a colour is chosen (swatch strips, shade grids, the configurator, sample lists),
+      it sits on a light warm "table" (.luxe-table variables), so the eye judges it right. */
+
+.atelier {
+  color-scheme: dark;
+  --paper: #2b241f;
+  --paper-2: #352d27;
+  --mint: #352d27;
+  --card: #3c332c;
+  --ink: #ede6da;
+  --ink-2: #b3a999;
+  --line: rgba(237, 230, 218, .18);
+  --brand: #ede6da;
+  --brand-deep: #d6ccbb;
+  --on-brand: #14110e;
+  --accent: #d2b07c;           /* bronze */
+  --gutter: clamp(24px, 5.2vw, 104px);
+  --glow: radial-gradient(120% 80% at 0% 0%, rgba(214, 176, 124, .16), transparent 55%), radial-gradient(90% 70% at 100% 100%, rgba(120, 92, 66, .22), transparent 60%);
+  --radius: 0px;
+  --serif: "Cormorant Garamond", "Noto Serif Armenian", "Times New Roman", serif;
+  --display: var(--serif);
+  --text: "Manrope", "Noto Sans Armenian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+:lang(hy) .atelier, .atelier:lang(hy) { --serif: "Noto Serif Armenian", "Cormorant Garamond", serif; --text: "Noto Sans Armenian", "Manrope", system-ui, sans-serif; }
+html:has(.atelier) { background: #2b241f; }
+.atelier { background: var(--glow), linear-gradient(180deg, #302822 0%, #2b241f 40%, #251f1a 100%); background-attachment: fixed; }
+.atelier ::selection { background: var(--accent); color: #14110e; }
+
+/* the light table: same components, light variables */
+.luxe-table,
+.atelier .h-dock,
+.atelier .tryon-panel,
+.atelier .selection,
+.atelier .samples-dialog,
+.atelier .sample-form {
+  color-scheme: light;
+  --paper: #eee9e0;
+  --paper-2: #e4ddd1;
+  --mint: #e4ddd1;
+  --card: #f5f1ea;
+  --ink: #1c1915;
+  --ink-2: #5e564b;
+  --line: rgba(28, 25, 21, .14);
+  --brand: #1c1915;
+  --brand-deep: #3a342c;
+  --on-brand: #eee9e0;
+  --accent: #7f6236;           /* bronze dark enough to read on light */
+  color: var(--ink);
+}
+
+/* ---------- type ---------- */
+.atelier { font-family: var(--text); }
+.atelier :is(h1, h2, h3, .h-title, .collection-name, .h-card-name, .h-my-name, .card-copy h3,
+             .tryon-title, .facts dd, .h-facts dd, .h-now-name b) {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.atelier .h .h-title { font-size: clamp(40px, 5.4vw, 92px); line-height: 1; }
+:lang(hy) .atelier .h .h-title { font-size: clamp(28px, 3.8vw, 62px); line-height: 1.15; }
+.atelier .h em, .atelier .h-title em, .atelier h1 em, .atelier h2 em { font-style: normal; color: var(--accent); }
+:lang(hy) .atelier em { font-style: normal; }
+
+.atelier .eyebrow, .atelier .h-kicker, .atelier .h-chapter-name, .atelier .h-card-kind, .atelier .h-my-kind,
+.atelier .tryon-eyebrow, .atelier .material-kicker, .atelier .h-now-label {
+  color: var(--accent);
+  font: 500 11px/1.4 var(--text);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+:lang(hy) .atelier :is(.eyebrow, .h-kicker, .h-chapter-name, .h-card-kind, .h-my-kind, .tryon-eyebrow, .material-kicker, .h-now-label) {
+  font-size: 13px; letter-spacing: .04em; text-transform: none;
+}
+.atelier .h-kicker::before { width: 40px; height: 1px; background: var(--accent); }
+.atelier .h-stitch { height: 1px; background: var(--accent); }
+.atelier .h-num { color: var(--accent); font-weight: 400; }
+.atelier .lead, .atelier .h-lead, .atelier .h-copy p, .atelier .h-my-lead, .atelier .h-cta p, .atelier p { font-weight: 400; }
+
+/* ---------- header and footer ---------- */
+.atelier .site-header { background: rgba(43, 36, 31, .86); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px) saturate(1.1); }
+.atelier .site-header::before, .atelier .site-footer::before { display: none; }
+.atelier .logo, .atelier .site-footer .foot .logo { filter: brightness(0) invert(1) sepia(.18) saturate(.6); }
+.atelier .nav { gap: clamp(20px, 3.2vw, 54px); }
+.atelier .nav a { color: var(--ink-2); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; border: 0; position: relative; padding: 8px 0; }
+:lang(hy) .atelier .nav a { font-size: 13px; letter-spacing: .03em; text-transform: none; }
+.atelier .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 1px; background: var(--accent); transition: right .35s cubic-bezier(.2, .8, .2, 1); }
+.atelier .nav a:hover, .atelier .nav a[aria-current] { color: var(--ink); border: 0; }
+.atelier .nav a:hover::after, .atelier .nav a[aria-current]::after { right: 0; }
+.atelier .langs a { color: var(--ink-2); letter-spacing: .12em; }
+.atelier .site-header .langs a[aria-current] { background: transparent; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.atelier .burger span { background: var(--ink); }
+.atelier .mobile-nav { background: var(--paper); border-top: 1px solid var(--line); }
+.atelier .mobile-nav a { color: var(--ink); border-color: var(--line); font-family: var(--serif); font-size: 28px; font-weight: 400; }
+
+.atelier .site-footer { background: linear-gradient(180deg, #221c18, #1b1613); color: var(--ink); border-top: 1px solid var(--line); padding-top: clamp(48px, 6vw, 96px); }
+.atelier .site-footer .foot p, .atelier .site-footer .copy, .atelier .site-footer .cols a, .atelier .foot-address { color: var(--ink-2); }
+.atelier .site-footer .cols a:hover, .atelier .foot-address:hover { color: var(--ink); }
+.atelier .site-footer .cols a { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+:lang(hy) .atelier .site-footer .cols a { font-size: 14px; letter-spacing: .02em; text-transform: none; }
+.atelier .copy { border-color: var(--line); }
+.atelier .foot-social-links a { border-radius: 0; border-color: var(--line); color: var(--ink); background: transparent; font: 500 12px/1.3 var(--text); letter-spacing: .12em; text-transform: uppercase; }
+.atelier .foot-social-links a:hover, .atelier .foot-social-links a:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.atelier .foot-social-title, .atelier .contact-social-title { color: var(--accent); font: 500 11px/1.4 var(--text); letter-spacing: .22em; text-transform: uppercase; }
+
+/* ---------- buttons: square, thin, capitals ---------- */
+.atelier .btn, .atelier .h-btn, .atelier .samples-add, .atelier .samples-basket, .atelier .samples-send {
+  border-radius: 0;
+  font: 500 12px/1.2 var(--text);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+:lang(hy) .atelier :is(.btn, .h-btn, .samples-add, .samples-basket, .samples-send) { font-size: 14px; letter-spacing: .02em; text-transform: none; }
+.atelier .btn, .atelier .h-btn { background: var(--ink); border: 1px solid var(--ink); color: var(--paper); padding: 15px 28px; min-height: 52px; box-shadow: none; }
+.atelier .btn:hover, .atelier .h-btn:hover { background: transparent; color: var(--ink); }
+.atelier .h-btn::before { background: transparent; }
+.atelier .btn.ghost, .atelier .btn.secondary, .atelier .h-btn-ghost { background: transparent; color: var(--ink); border-color: color-mix(in srgb, var(--ink) 45%, transparent); backdrop-filter: none; }
+.atelier .btn.ghost:hover, .atelier .btn.secondary:hover, .atelier .h-btn-ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.atelier .h-btn-ghost::before { background: var(--ink); }
+.atelier .btn.wa { background: transparent; border-color: #2fa05f; color: #8fdcae; }
+.atelier .btn.wa:hover { background: #2fa05f; color: #07140d; }
+.atelier .text-link, .atelier .view-link, .atelier .detail, .atelier .h-card-open, .atelier .material-link { color: var(--ink); font: 500 11px/1.4 var(--text); letter-spacing: .2em; text-transform: uppercase; }
+:lang(hy) .atelier :is(.text-link, .view-link, .detail, .h-card-open, .material-link) { font-size: 13px; letter-spacing: .02em; text-transform: none; }
+.atelier .text-link:hover, .atelier .detail:hover { color: var(--accent); }
+.atelier .samples-add { border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); background: transparent; color: var(--ink); }
+.atelier .samples-add:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- one bar at the bottom instead of floating circles: samples | WhatsApp ---------- */
+.atelier .samples-float { gap: 0; box-shadow: 0 16px 40px rgb(0 0 0 / .45); flex-direction: row; align-items: stretch; }
+.atelier .samples-basket { min-height: 52px; padding: 0 20px; background: #ede6da; color: #2b241f; box-shadow: none; }
+.atelier .samples-basket b { background: #14110e; color: #ede6da; border-radius: 0; }
+.atelier .samples-whatsapp { width: auto; height: 52px; padding: 0 18px; gap: 10px; display: flex; align-items: center; border-radius: 0; background: #1f7a45; color: #fff; box-shadow: none; text-decoration: none; }
+.atelier .samples-whatsapp::after { content: "WhatsApp"; font: 500 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; }
+.atelier .samples-whatsapp svg { width: 22px; height: 22px; }
+.atelier .samples-send { background: #1f7a45; }
+@media (max-width: 760px) {
+  .atelier .samples-float { left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom); background: #2b241f; border-top: 1px solid var(--line); box-shadow: none; }
+  .atelier .samples-float > * { flex: 1 1 0; justify-content: center; min-height: 56px; height: 56px; }
+  .atelier .samples-basket[hidden] { display: none; }
+  .atelier .site-footer { padding-bottom: 72px; }
+}
+
+/* ---------- home: dark words on the left, the sofa in its true colour on the right ---------- */
+.atelier .h-hero { padding: 0; background: radial-gradient(90% 90% at 0% 0%, rgba(214, 176, 124, .20), transparent 60%), linear-gradient(160deg, #3a3029 0%, #2b241f 55%, #241e19 100%); }
+.atelier .h-stage {
+  max-width: none; margin: 0; height: auto; min-height: 0;
+  display: grid; grid-template-columns: minmax(340px, 38%) 1fr; grid-template-rows: 1fr auto;
+}
+.atelier .h-hero-copy {
+  position: relative; inset: auto; transform: none; max-width: none;
+  grid-column: 1; grid-row: 1 / span 2; align-self: center;
+  padding: clamp(40px, 7vh, 96px) clamp(28px, 4vw, 72px) clamp(40px, 7vh, 96px) var(--gutter);
+}
+.atelier .h-sofa-link {
+  position: relative; inset: auto; grid-column: 2; grid-row: 1;
+  aspect-ratio: 3 / 2; max-height: calc(100svh - 76px - 132px); width: 100%;
+  background: #cfcbc5; -webkit-mask-image: none; mask-image: none;
+}
+.atelier .h-sofa, .atelier .h-sofa-next { object-position: 58% 70%; filter: none; }
+.atelier .h-stage::after { display: none; }
+.atelier .h-hero h1 { font: 300 clamp(60px, 7.2vw, 132px)/.92 var(--serif); letter-spacing: -.01em; color: var(--ink); }
+.atelier .h-hero h1 .h-line:last-child { font-style: normal; color: var(--accent); }
+:lang(hy) .atelier .h-hero h1 { font: 400 clamp(36px, 4.2vw, 76px)/1.12 var(--serif); letter-spacing: 0; }
+:lang(hy) .atelier .h-hero h1 .h-line:last-child { font-style: normal; }
+.atelier .h-lead { max-width: 32ch; color: #cfc6b7; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.65; }
+.atelier .h-dock {             /* the light table under the sofa */
+  position: relative; inset: auto; grid-column: 2; grid-row: 2; width: auto;
+  background: var(--paper); border: 0; backdrop-filter: none;
+  padding: 16px clamp(16px, 2vw, 28px);
+  grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 22px;
+}
+.atelier .h-dock .h-hint { grid-row: 1; grid-column: 1; max-width: 18ch; color: var(--ink-2); }
+.atelier .h-dock .h-chips { grid-row: 1; grid-column: 2; grid-template-columns: repeat(8, minmax(0, 54px)); }
+.atelier .h-dock .h-now { grid-row: 1; grid-column: 3; }
+.atelier .h-chip img { box-shadow: 0 0 0 1px rgba(28, 25, 21, .12); }
+.atelier .h-chip::after { background: var(--ink); height: 1px; }
+.atelier .h-now-name b { color: var(--ink); font-weight: 500; }
+.atelier .h-now-name span { color: var(--ink-2); }
+.atelier .h-progress span { background: var(--accent); height: 1px; }
+.atelier .h-progress { height: 1px; }
+
+.atelier .h-ribbon { border-color: var(--line); background: var(--paper); }
+.atelier .h-ribbon-item { color: var(--ink-2); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.atelier .h-ribbon-item b { color: var(--ink); font: 400 20px var(--serif); letter-spacing: 0; text-transform: none; }
+.atelier .h-ribbon-item img { box-shadow: 0 0 0 1px var(--line); }
+
+/* chapters, cards, panels */
+.atelier .h-section { padding-block: clamp(64px, 10vw, 150px) 0; }
+.atelier .h-card-media, .atelier .h-compare, .atelier .h-my-panel { background: var(--paper-2); }
+.atelier .h-card-index { background: rgba(43, 36, 31, .82); color: var(--ink); backdrop-filter: blur(6px); font-weight: 400; border-radius: 0; }
+.atelier .h-card-name { color: var(--ink); font-size: clamp(32px, 3vw, 50px); }
+.atelier .h-card-meta { color: var(--ink-2); border-color: var(--line); }
+.atelier .h-card:hover .h-card-media { box-shadow: 0 40px 70px -34px #000; }
+.atelier .h-card-sheen { mix-blend-mode: soft-light; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 240, 215, .25), transparent 45%); }
+.atelier .h-card-try { border: 1px solid var(--line); color: var(--ink); background: transparent; border-radius: 0; }
+.atelier .h-card-try:hover, .atelier .h-card-try:focus-visible { background: var(--ink); color: var(--paper); }
+.atelier .h-compare-line { background: var(--ink); }
+.atelier .h-compare-knob { background: var(--ink); color: var(--paper); border-radius: 0; }
+.atelier .h-compare figcaption span, .atelier .h-loupe figcaption { background: rgba(20, 17, 14, .75); color: var(--ink); backdrop-filter: blur(8px); font: 500 11px var(--text); letter-spacing: .14em; text-transform: uppercase; border-radius: 0; }
+.atelier .h-loupe-lens { border-color: var(--ink); box-shadow: 0 24px 60px -12px #000; }
+.atelier .h-tex-tab { color: var(--ink); border-color: var(--line); border-radius: 0; background: transparent; }
+.atelier .h-tex-tab:hover { border-color: var(--accent); }
+.atelier .h-tex-tab[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.atelier .h-my-plate { background: rgba(20, 17, 14, .86); backdrop-filter: blur(10px); border-radius: 0; }
+.atelier .h-my-name, .atelier .h-my-meta b { color: var(--ink); }
+.atelier .h-my-meta { border-color: var(--line); }
+.atelier .h-my-dots img { border-radius: 0; }
+.atelier .h-facts div { border-top: 1px solid var(--accent); }
+.atelier .h-facts dd { color: var(--ink); font-weight: 300; }
+.atelier .h-facts dt { color: var(--ink-2); }
+.atelier .h-cta { background: radial-gradient(70% 120% at 100% 0%, rgba(214, 176, 124, .22), transparent 60%), linear-gradient(135deg, #3a3029, #221c18); border-block: 1px solid var(--line); }
+.atelier .h-cta::before { background: radial-gradient(55% 90% at 88% 10%, rgba(194, 162, 114, .14), transparent 70%); }
+.atelier .h-cta .h-title, .atelier .h-cta .h-chapter-head { color: var(--ink); }
+.atelier .h-cta p { color: var(--ink-2); }
+.atelier .h-btn-light { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ---------- catalog ---------- */
+.atelier .catalog-hero h1, .atelier .catalog-intro h1 { color: var(--ink); font: 300 clamp(48px, 6vw, 100px)/.96 var(--serif); letter-spacing: 0; }
+:lang(hy) .atelier .catalog-hero h1, :lang(hy) .atelier .catalog-intro h1 { font-weight: 400; font-size: clamp(30px, 4vw, 62px); line-height: 1.12; }
+.atelier .catalog-intro { background: var(--paper-2); color: var(--ink); }
+.atelier .catalog-intro::after { background: var(--accent); height: 1px; }
+.atelier .tryon { background: var(--paper-2); border: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+.atelier .tryon-photo, .atelier .studio-link { background: #cfcbc5; }
+.atelier .tryon-title { color: var(--ink); font: 300 clamp(32px, 3vw, 48px)/1.04 var(--serif); }
+.atelier .tryon-tag { background: rgba(20, 17, 14, .78); color: #ede6da; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); border-radius: 0; }
+.atelier .tryon-swatches button, .atelier .tryon-swatches a { border-radius: 0; box-shadow: 0 0 0 2px var(--paper-2), 0 0 0 3px var(--line); }
+.atelier .tryon-swatches button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--paper-2), 0 0 0 4px var(--accent); }
+.atelier .tryon-progress span { background: var(--accent); }
+.atelier .tryon-dot { background: var(--accent); }
+.atelier .collection-toolbar h2 { font: 300 clamp(28px, 2.6vw, 42px)/1.1 var(--serif); letter-spacing: 0; color: var(--ink); }
+.atelier .filters select, .atelier select, .atelier input[type="search"] { background: var(--paper-2); border-radius: 0; color: var(--ink); border-color: var(--line); }
+.atelier .fabric-catalog .card { border-color: var(--line); background: transparent; border-radius: 0; box-shadow: none; }
+.atelier .card-copy h3 { color: var(--ink); font-size: clamp(40px, 4.6vw, 72px); }
+.atelier .sample-code, .atelier .studio-caption, .atelier .room-caption { background: rgba(20, 17, 14, .8); color: #ede6da; border-radius: 0; }
+.atelier .sample-palette button { border-radius: 0; }
+.atelier .sample-palette button[aria-pressed="true"] { border-color: var(--accent); }
+.atelier .tag, .atelier .chip, .atelier .pill { border-color: var(--line); border-radius: 0; }
+
+/* ---------- collection page, about, contacts ---------- */
+.atelier .viewer, .atelier .about-sample { background: var(--paper-2); border-radius: 0; }
+.atelier .product-copy h1, .atelier .page h1 { color: var(--ink); font: 300 clamp(52px, 6.6vw, 112px)/.98 var(--serif); letter-spacing: 0; }
+:lang(hy) .atelier .product-copy h1, :lang(hy) .atelier .page h1 { font-weight: 400; font-size: clamp(32px, 4.4vw, 70px); line-height: 1.14; }
+.atelier .details h2, .atelier .material-copy h2, .atelier .page h2 { color: var(--ink); font-weight: 400; letter-spacing: 0; }
+.atelier .selection { background: var(--paper); border: 0; padding: clamp(14px, 2vw, 24px); }
+.atelier .shade img { border-radius: 0; }
+.atelier .shade[aria-pressed=true] img { outline-color: var(--ink); }
+.atelier .sample-form, .atelier .samples-dialog { background: var(--paper); border: 0; border-radius: 0; }
+.atelier .sample-form::backdrop, .atelier .samples-dialog::backdrop { background: rgba(0, 0, 0, .72); }
+.atelier .samples-dialog h2, .atelier .dialog-head h2 { color: var(--ink); font-family: var(--serif); font-weight: 400; }
+.atelier .sample-form input, .atelier .sample-form textarea { background: var(--card); border-color: var(--line); color: var(--ink); border-radius: 0; }
+.atelier .material-link { border-color: var(--accent); }
+.atelier .material-detail { border-color: var(--paper); }
+.atelier .contact-phone { color: var(--ink); font: 400 clamp(26px, 2.8vw, 38px)/1.3 var(--serif); }
+.atelier .contact-phone:hover { color: var(--accent); }
+.atelier .weave-zoom::after { background: var(--ink); color: var(--paper); border-radius: 0; }
+.atelier .room-missing { background: var(--paper-2); }
+.atelier :is(.card, .panel, .box, .tile) { border-radius: 0; }
+
+/* the road scheme on contacts: a night map */
+.atelier .route figure { background: #110f0c; border-radius: 0; border-color: var(--line); }
+.route-map .m-minor { stroke: rgba(237, 230, 218, .13); }
+.route-map .m-mid { stroke: rgba(237, 230, 218, .2); }
+.route-map .m-link, .route-map .m-main { stroke: rgba(237, 230, 218, .1); }
+.route-map .m-water { stroke: rgba(120, 150, 165, .25); }
+.route-map .m-rail { stroke: rgba(237, 230, 218, .2); }
+.route-map .m-route { stroke: var(--accent); }
+.route-map .m-arrow { fill: var(--accent); }
+.route-map .m-spot { fill: var(--accent); stroke: #110f0c; }
+.route-map .m-halo-spot { fill: rgba(194, 162, 114, .2); }
+.route-map .m-pin-hole { fill: #110f0c; }
+.route-map text { stroke: #110f0c; fill: #9a9184; }
+.route-map .m-name, .route-map .m-turn-text { fill: var(--accent); }
+.atelier .route li::before { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+.atelier .route figcaption a { color: var(--ink-2); }
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 1000px) {
+  .atelier .h-stage { display: flex; flex-direction: column; }
+  .atelier .h-hero-copy { order: 0; align-self: stretch; padding: 34px var(--gutter) 26px; }
+  .atelier .h-sofa-link { order: 1; aspect-ratio: 4 / 3; max-height: none; }
+  .atelier .h-sofa, .atelier .h-sofa-next { object-position: 56% 76%; }
+  .atelier .h-dock { order: 2; margin: 0; grid-template-columns: 1fr auto; padding: 14px var(--gutter) 16px; }
+  .atelier .h-dock .h-hint { grid-column: 1; grid-row: 1; max-width: none; }
+  .atelier .h-dock .h-now { grid-column: 2; grid-row: 1; }
+  .atelier .h-dock .h-chips { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+}
+@media (max-width: 760px) {
+  .atelier .h-hero h1 { font-size: clamp(54px, 15vw, 82px); }
+  :lang(hy) .atelier .h-hero h1 { font-size: clamp(32px, 9.4vw, 50px); }
+  .atelier .h-hero-copy .h-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .atelier .h-hero-copy .h-btn { justify-content: center; min-width: 0; }
+  .atelier .h-hero-copy .h-actions { grid-template-columns: 1fr; }
+  .atelier .h-dock .h-chips { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .atelier .h-dock { grid-template-columns: 1fr; }
+  .atelier .h-dock .h-now { grid-column: 1; grid-row: 3; justify-items: start; text-align: left; }
+}
+
+/* lining figures: codes like 01-06 must read as numbers, not old-style digits */
+.atelier :is(h1, h2, h3, .h-title, .collection-name, .h-card-name, .h-my-name, .card-copy h3, .tryon-title, .h-now-name b, .h-ribbon-item b, .h-num, .h-card-index, .h-facts dd, .contact-phone, dd) { font-variant-numeric: lining-nums; }
+.atelier .h-ribbon-item img { border-radius: 0; }
+.atelier .h-hero-copy .h-actions { display: grid; grid-template-columns: max-content; gap: 10px; }
+.atelier .h-hero-copy .h-btn { justify-content: space-between; min-width: 260px; }
+.atelier .h-now-name { overflow: visible; } .atelier .h-now-name b { line-height: 1.25; }
+
+/* collection page: the swatch in a light mount, shades on the light table */
+.atelier .viewer {
+  --paper: #e4ddd1; --paper-2: #e4ddd1; --ink: #1c1915; --ink-2: #5e564b; --line: rgba(28, 25, 21, .14);
+  background: #e4ddd1; color: #5e564b;
+}
+.atelier .palette {
+  --paper: #eee9e0; --ink: #1c1915; --ink-2: #5e564b; --line: rgba(28, 25, 21, .14); --accent: #7f6236;
+  background: #eee9e0; color: #1c1915; padding: clamp(14px, 1.6vw, 22px);
+}
+.atelier .palette .shade span, .atelier .palette .shade { color: #1c1915; }
+.atelier .palette .shade[aria-pressed=true] img { outline: 2px solid #1c1915; outline-offset: 2px; }
+.atelier .product-copy .selection { margin-top: 0; }
+
+
+/* ---------- air: more room everywhere ---------- */
+.atelier .wrap { padding-inline: var(--gutter); }
+.atelier .site-header .bar { min-height: 84px; }
+.atelier .h-section { padding-block: clamp(88px, 12vw, 190px) 0; }
+.atelier .h-chapter-head { margin-bottom: clamp(26px, 3vw, 44px); }
+.atelier .h .h-title { margin-bottom: clamp(40px, 5vw, 80px); }
+.atelier .h-cards { gap: clamp(28px, 3.4vw, 56px) clamp(20px, 2.6vw, 44px); }
+.atelier .h-card-copy { padding-top: 22px; gap: 8px; }
+.atelier .h-hero-copy { padding-block: clamp(64px, 10vh, 140px); }
+.atelier .h-lead { margin-block: 28px 40px; }
+.atelier .h-dock { padding-block: 22px; }
+.atelier .h-ribbon { margin-top: 0; padding-block: 8px; }
+.atelier .h-facts { padding-block: clamp(80px, 10vw, 150px); }
+.atelier .h-cta { padding-block: clamp(90px, 12vw, 180px); margin-top: clamp(90px, 12vw, 180px); }
+.atelier .catalog-hero, .atelier .catalog-intro { padding-block: clamp(56px, 8vw, 120px) clamp(36px, 5vw, 70px); }
+.atelier .fabric-catalog .card { padding-block: clamp(30px, 3.6vw, 56px); }
+.atelier .product { padding-block: clamp(48px, 6vw, 96px) clamp(70px, 9vw, 140px); column-gap: clamp(40px, 6vw, 110px); }
+.atelier .product-copy .eyebrow { margin-bottom: 18px; }
+.atelier .product-copy h1 { margin-bottom: 18px; }
+.atelier .palette { margin-top: 26px; }
+.atelier .config { padding-block: clamp(40px, 5vw, 80px) clamp(70px, 9vw, 130px); }
+.atelier .site-footer .foot { padding-bottom: clamp(48px, 6vw, 90px); gap: 48px; }
+.atelier p { line-height: 1.7; }
+@media (max-width: 760px) {
+  .atelier { --gutter: 24px; }
+  .atelier .h-hero-copy { padding: 56px var(--gutter) 44px; }
+  .atelier .h-hero-copy .h-kicker { margin-bottom: 26px; }
+  .atelier .h-lead { margin-block: 22px 32px; }
+  .atelier .h-dock { padding: 20px var(--gutter) 24px; gap: 14px; }
+  .atelier .h-section { padding-top: 96px; }
+  .atelier .h-cards { gap: 36px 16px; }
+  .atelier .h-card-name { font-size: 30px; }
+}
+
+/* configurator: square corners, colours chosen on the light table */
+.atelier .config-palette {
+  --paper: #eee9e0; --paper-2: #e4ddd1; --ink: #1c1915; --ink-2: #5e564b; --line: rgba(28, 25, 21, .16); --brand: #1c1915;
+  background: #eee9e0; color: #1c1915; padding: 18px;
+}
+.atelier .config :is(button, img, a, #order, #closer), .atelier #order-dialog, .atelier #order-dialog :is(input, textarea, button), .atelier .order-choice, .atelier .order-choice img { border-radius: 0 !important; }
+.atelier #zones button { color: var(--ink); }
+.atelier #order-dialog { --paper: #eee9e0; --paper-2: #e4ddd1; --ink: #1c1915; --ink-2: #5e564b; --line: rgba(28, 25, 21, .16); --brand: #1c1915; }
+.atelier .palette { box-sizing: border-box; width: 100%; }
+@media (min-width: 1001px) {
+  .atelier .h-sofa-link { aspect-ratio: auto; max-height: none; height: 100%; min-height: min(62svh, 640px); }
+}
+.atelier h2.compact, .atelier h2.contact-social-title { font: 500 11px/1.4 var(--text) !important; letter-spacing: .22em !important; text-transform: uppercase; color: var(--accent) !important; margin-top: 34px; }
+.atelier h2.compact span { color: var(--ink-2); margin-left: 6px; }
+:lang(hy) .atelier :is(h2.compact, h2.contact-social-title) { font-size: 13px !important; letter-spacing: .04em !important; text-transform: none; }
+.atelier h3[style*="uppercase"] { font: 500 11px/1.4 var(--text) !important; letter-spacing: .22em !important; color: var(--accent) !important; }
+:lang(hy) .atelier h3[style*="uppercase"] { font-size: 13px !important; letter-spacing: .04em !important; text-transform: none !important; }
+
+/* no italics anywhere (Robert, 17.12): accents are bronze, upright */
+.atelier em, .atelier i:not([class]) { font-style: normal; }
+.atelier .h-hero h1 { font-size: clamp(52px, 5.8vw, 112px); line-height: 1; }
+.atelier .h-hero h1 .h-line { white-space: nowrap; padding-bottom: .04em; }
+.atelier .h-hero h1 em { display: inline; }
+@media (max-width: 760px) { .atelier .h-hero h1 { font-size: clamp(46px, 13vw, 72px); } }
+:lang(hy) .atelier .h-hero h1 .h-line { white-space: normal; }
